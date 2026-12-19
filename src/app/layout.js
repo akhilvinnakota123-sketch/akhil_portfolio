@@ -8,14 +8,18 @@ const inter = Inter({
 });
 
 export const metadata = {
-  title: "Akhil Vinnakota — Product Developer & MBA Candidate",
+  title: "Akhil Vinnakota | Product Manager | AI, Travel Tech, Fintech & Supply",
   description:
-    "Portfolio of Akhil Vinnakota — MBA candidate and Software Engineer at Amadeus with expertise in AI-driven products, GenAI automation, and scalable engineering.",
+    "Portfolio of Akhil Vinnakota, Product Manager at Paytm focused on AI, travel tech, fintech, supply onboarding, and post-booking experiences. Solo Founder of Promptune and MBA candidate.",
   keywords: [
     "Akhil Vinnakota",
-    "Product Developer",
-    "Software Engineer",
+    "Product Manager",
+    "Paytm",
     "AI",
+    "Travel Tech",
+    "Fintech",
+    "Supply",
+    "Promptune",
     "Amadeus",
     "MBA",
     "GenAI",

@@ -2183,4 +2183,113 @@ button {
     color: #fff;
     border-color: var(--blue-500);
     box-shadow: 0 4px 16px var(--blue-glow);
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   INTERACTIVE PROTOTYPE CARD
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.proto-card {
+    position: relative;
+    margin-top: 1.5rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem 1.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    overflow: hidden;
+    text-decoration: none;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.3s, box-shadow 0.3s;
+}
+
+.proto-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-hover);
+    box-shadow: var(--shadow-hover);
+}
+
+.proto-card-glow {
+    position: absolute;
+    top: -50px;
+    right: -40px;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: rgba(59, 130, 246, 0.14);
+    filter: blur(50px);
+    pointer-events: none;
+}
+
+.proto-card-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.proto-card-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.15rem;
+}
+
+.proto-badge {
+    color: var(--blue-300);
+    border-color: rgba(59, 130, 246, 0.35);
+    background: rgba(59, 130, 246, 0.12);
+}
+
+.proto-card-title {
+    font-size: 1.18rem;
+    font-weight: 700;
+    color: var(--text-white);
+    line-height: 1.3;
+}
+
+.proto-card-desc {
+    font-size: 0.92rem;
+    color: var(--text-mid);
+    line-height: 1.5;
+    max-width: 62ch;
+}
+
+.proto-card-cta {
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.65rem 1.2rem;
+    background: rgba(59, 130, 246, 0.1);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    border-radius: var(--radius-sm);
+    color: var(--blue-300);
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: all 0.25s ease;
+}
+
+.proto-card:hover .proto-card-cta {
+    background: var(--blue-500);
+    color: #fff;
+    border-color: var(--blue-500);
+    box-shadow: 0 4px 16px var(--blue-glow);
+}
+
+@media (max-width: 700px) {
+    .proto-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1.4rem;
+    }
+
+    .proto-card-cta {
+        width: 100%;
+    }
 }

@@ -604,6 +604,22 @@ function PromptuneSection() {
           </a>
         </div>
       </div>
+
+      {/* Interactive Prototype card */}
+      <a href="/netflix" className="proto-card">
+        <div className="proto-card-glow" />
+        <div className="proto-card-content">
+          <div className="proto-card-meta">
+            <span className="cs-badge proto-badge">Interactive Prototype</span>
+            <span className="cs-meta">Concept</span>
+          </div>
+          <h3 className="proto-card-title">Request to Watch</h3>
+          <p className="proto-card-desc">
+            A clickable prototype that turns Netflix&apos;s stream-limit screen into a request between two viewers.
+          </p>
+        </div>
+        <span className="proto-card-cta">Try prototype &rarr;</span>
+      </a>
     </section>
   );
 }

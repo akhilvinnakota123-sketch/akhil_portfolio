@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Request to Watch: a working prototype</title>
+<meta name="description" content="A clickable prototype that turns the stream-limit screen into a request between two viewers. Concept by Akhil Vinnakota.">
+<link rel="canonical" href="https://www.akhilvinnakota.in/netflix">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.akhilvinnakota.in/netflix">
+<meta property="og:title" content="Request to Watch: a working prototype">
+<meta property="og:description" content="A clickable prototype that turns the stream-limit screen into a request between two viewers. Concept by Akhil Vinnakota.">
+<meta property="og:site_name" content="Akhil Vinnakota">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Request to Watch: a working prototype">
+<meta name="twitter:description" content="A clickable prototype that turns the stream-limit screen into a request between two viewers. Concept by Akhil Vinnakota.">
+<style>
+:root{--red:#E50914;--grey:#333;--mute:#B3B3B3;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#fff;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;line-height:1.45}
+header,footer{max-width:1240px;margin:0 auto;padding:40px 24px 8px}
+h1.top{margin:0 0 12px;font-size:clamp(28px,4.5vw,48px);line-height:1.08;font-weight:700;letter-spacing:-.01em}
+.lead{margin:0 0 20px;max-width:62ch;font-size:18px;color:#E6E6E6}
+.try{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin:0 0 8px}
+.try ol{margin:0;padding-left:22px;color:var(--mute);font-size:16px;max-width:70ch}
+.try li{margin:2px 0}
+.grid{max-width:1240px;margin:0 auto;padding:16px 24px;display:grid;gap:32px}
+.grid>section{min-width:0}
+@media(min-width:980px){.grid{grid-template-columns:1fr 1fr}}
+h2{margin:0 0 10px;font-size:20px;font-weight:700}
+h2 span{font-weight:400;color:var(--mute)}
+.frame{position:relative;container-type:inline-size;width:100%;aspect-ratio:16/9;min-height:340px;background:#000;border:1px solid #2b2b2b;border-radius:8px;overflow:hidden}
+.pane{position:absolute;inset:0;padding:0 clamp(18px,10cqw,130px);display:flex;flex-direction:column;justify-content:center;gap:clamp(10px,2.2cqw,22px)}
+.pane h1{margin:0;font-size:clamp(20px,3.6cqw,34px);line-height:1.15;font-weight:700;max-width:22em}
+.pane p{margin:0;font-size:clamp(13px,1.9cqw,17px);max-width:36em}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.b{min-height:44px;padding:0 clamp(14px,2.2cqw,22px);border:0;border-radius:4px;font:700 clamp(13px,1.9cqw,16px)/1 'Helvetica Neue',Helvetica,Arial,sans-serif;cursor:pointer}
+.b.w{background:#fff;color:#000}.b.g{background:var(--grey);color:#fff}.b.r{background:var(--red);color:#fff}
+.b:hover{filter:brightness(.88)}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.bar{width:min(360px,100%);height:4px;background:var(--grey)}
+.bar i{display:block;height:4px;background:var(--red)}
+.player{position:absolute;inset:0;padding:clamp(14px,4cqw,40px) clamp(16px,5cqw,48px)}
+.player .title{margin:0 0 12px;font-size:clamp(15px,2.2cqw,20px);font-weight:700}
+.player .bar{width:100%}
+.player .state{margin:10px 0 0;font-size:clamp(12px,1.6cqw,15px);color:var(--mute)}
+.banner{position:absolute;left:5cqw;bottom:6cqw;margin:0;padding:10px 14px;background:var(--red);border-radius:4px;font-weight:700;font-size:clamp(13px,1.8cqw,16px)}
+.scrim{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(0,0,0,.55)}
+.dlg{width:min(560px,100%);background:#181818;border-radius:8px;padding:clamp(16px,3cqw,32px);display:flex;flex-direction:column;gap:clamp(10px,1.8cqw,18px);box-shadow:0 0 0 2px var(--red)}
+.dlg .row{display:flex;align-items:center;gap:14px}
+.dlg h2{margin:0;font-size:clamp(18px,2.8cqw,26px)}
+.dlg p{margin:0;font-size:clamp(13px,1.9cqw,17px)}
+.dlg .note{font-size:clamp(12px,1.6cqw,15px);color:var(--mute)}
+.av{display:grid;place-items:center;width:44px;height:44px;border-radius:4px;background:var(--red);font-weight:700;font-size:22px}
+.hero h1{font-size:clamp(26px,5.4cqw,52px)}
+.who{color:var(--mute);font-size:clamp(12px,1.7cqw,15px)}
+.hint{min-height:24px;margin:10px 0 0;color:var(--mute);font-size:16px}
+.reset{background:transparent;border:1px solid #666;color:#fff;border-radius:4px;min-height:44px;padding:0 18px;font:700 15px/1 inherit;cursor:pointer}
+.reset:hover{border-color:#fff}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);max-width:min(520px,92vw);padding:14px 18px;background:#fff;color:#000;border-radius:6px;font-weight:700;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+footer{padding-bottom:48px;color:var(--mute);font-size:14px;max-width:1240px}
+footer a{color:#fff}
+@media(prefers-reduced-motion:no-preference){.dlg{animation:ring 1.6s ease-in-out infinite}@keyframes ring{50%{box-shadow:0 0 0 6px rgba(229,9,20,.45)}}}
+</style>
+</head>
+<body>
+<header>
+<h1 class="top">Too many streams? Ask the person streaming.</h1>
+<p class="lead">Today the stream-limit screen is a dead end. This prototype lets you play both sides of the fix: Ted wants to watch, Greg is already watching.</p>
+<div class="try">
+<ol>
+<li>On Ted’s laptop, press Play.</li>
+<li>Press Ask Greg to pause.</li>
+<li>On Greg’s laptop, choose Accept, Finish this episode first or Decline. Or do nothing and wait.</li>
+</ol>
+<button class="reset" data-act="reset">Restart demo</button>
+</div>
+</header>
+<main class="grid">
+<section aria-labelledby="th"><h2 id="th">Ted’s laptop <span>wants The Conversation</span></h2><div class="frame" id="ted" role="region" aria-label="Ted’s laptop"></div><p class="hint" id="thint" aria-live="polite"></p></section>
+<section aria-labelledby="gh"><h2 id="gh">Greg’s laptop <span>is watching Nashville</span></h2><div class="frame" id="greg" role="region" aria-label="Greg’s laptop"></div><p class="hint" id="ghint"></p></section>
+</main>
+<footer>
+<p>An independent concept by Akhil Vinnakota, not affiliated with or endorsed by Netflix. Names are placeholder profiles.</p>
+<p><a href="/">Back to akhilvinnakota.in</a></p>
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+const REQ=20;
+let S,toastT;
+const $=id=>document.getElementById(id);
+const btn=(l,a,k)=>`<button class="b ${k}" data-act="${a}">${l}</button>`;
+const pane=i=>`<div class="pane">${i}</div>`;
+const bar=(k,p)=>`<div class="bar"><i data-live="${k}" style="width:${p}%"></i></div>`;
+const up=btn('Upgrade to 2 Screens','upgrade','w');
+function reset(){S={ted:'home',greg:'playing',gp:38,tp:5,left:REQ,count:3,fast:false,rate:0};render()}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),3500)}
+function ted(){switch(S.ted){
+case 'home':return pane(`<p class="who">Ted’s profile</p><div class="hero"><h1>The Conversation</h1></div><div class="btns">${btn('Play','play','w')}${btn('More info','info','g')}</div>`);
+case 'blocked':return pane(`<h1>Too many streams on your account right now</h1><p>To watch <b>The Conversation</b>, ask the person streaming, upgrade your plan or stop playing on this screen:</p><p><b>MacBook</b> - Nashville (Greg)</p><div class="btns">${btn('Ask Greg to pause','ask','r')}${btn('Retry','retry','g')}${up}</div>`);
+case 'waiting':return pane(`<h1>Waiting for Greg</h1><p>We asked Greg to pause <b>Nashville</b>. The Conversation starts on this screen as soon as they say yes.</p>${bar('left',100)}<p>Request expires in <span data-t="left">${REQ}</span> seconds</p><div class="btns">${btn('Cancel request','cancel','g')}${up}</div>`);
+case 'ignored':return pane(`<h1>Greg didn’t respond</h1><p>Nashville is still playing, so we didn’t interrupt it. You can try again or watch right now with your own stream.</p><div class="btns">${btn('Notify me when free','notify','g')}${btn('Ask again','ask','g')}${up}</div>`);
+case 'declined':return pane(`<h1>Greg can’t pause right now</h1><p>Nashville is still playing. You can ask again later or watch right now with your own stream.</p><div class="btns">${btn('Notify me when free','notify','g')}${btn('Ask again','ask','g')}${up}</div>`);
+case 'queued':return pane(`<h1>Greg is finishing this episode</h1><p>The Conversation starts the moment it ends.</p>${bar('gp',S.gp)}<div class="btns">${btn('Cancel request','cancel','g')}</div>`);
+case 'accepted':return pane(`<h1>Greg said yes. Starting in <span data-t="count">3</span></h1><p>Greg’s place in Nashville is saved. <b>The Conversation</b> begins on this screen.</p>${bar('count',100)}`);
+default:return `<div class="player"><p class="title">The Conversation</p>${bar('tp',S.tp)}<p class="state">Playing on Ted’s laptop</p></div>`}}
+function greg(){switch(S.greg){
+case 'gave':return pane(`<h1>You gave your seat to Ted</h1><p>Your place in Nashville is saved. Want to keep watching right now?</p><div class="btns">${up}${btn('Not now','notnow','g')}</div>`);
+case 'idle':return pane(`<h1>Nashville is paused</h1><p>Your place is saved. Come back when Ted is done.</p>`);
+default:{const d=S.greg==='request'?`<div class="scrim"><div class="dlg" role="dialog" aria-label="Request to watch"><div class="row"><span class="av">T</span><h2>Ted wants to watch</h2></div><p>Ted is trying to watch The Conversation on your account. Pause Nashville to let them in?</p><div class="btns">${btn('Accept','accept','w')}${btn('Finish this episode first','finish','g')}${btn('Decline','decline','g')}</div><p class="note">No reply in <span data-t="left">${REQ}</span> seconds keeps your stream playing.</p></div></div>`:'';
+return `<div class="player"><p class="title">Nashville</p>${bar('gp',S.gp)}<p class="state">Playing on Greg’s laptop</p>${S.greg==='finishing'?'<p class="banner">Ted is next after this episode</p>':''}${d}</div>`}}}
+const H={home:['Press Play.',''],blocked:['This is the screen that exists today, plus one new button.',''],waiting:['Request sent. Look at Greg’s laptop.','Greg has a request. Choose how to respond, or wait.'],ignored:['No reply, so Greg was never interrupted.',''],declined:['Greg said no, and nobody was interrupted.',''],queued:['Greg is finishing the episode. You are next.',''],accepted:['Greg said yes.','Greg’s progress is saved.'],playing:['Ted is watching. Greg got an offer for his own stream.','']};
+function render(){$('ted').innerHTML=ted();$('greg').innerHTML=greg();const h=H[S.ted];$('thint').textContent=h[0];$('ghint').textContent=S.greg==='request'?h[1]:S.greg==='gave'?'Greg gave up his seat and sees an offer for his own stream.':'';live()}
+function live(){document.querySelectorAll('[data-live]').forEach(e=>{const k=e.dataset.live;e.style.width=(k==='gp'?S.gp:k==='tp'?S.tp:k==='left'?S.left/REQ*100:S.count/3*100)+'%'});document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=Math.max(0,Math.ceil(e.dataset.t==='left'?S.left:S.count))})}
+function grant(){S.ted='accepted';S.count=3;S.greg='gave';S.fast=false;render()}
+function act(a){switch(a){
+case 'play':S.ted='blocked';break;
+case 'info':toast('Prototype: press Play to try the flow.');return;
+case 'retry':toast('Still blocked. Greg is streaming on another screen.');return;
+case 'ask':S.ted='waiting';S.left=REQ;S.greg='request';break;
+case 'cancel':S.ted='blocked';S.greg='playing';S.fast=false;break;
+case 'accept':grant();return;
+case 'finish':S.fast=true;S.rate=(100-S.gp)/8;S.ted='queued';S.greg='finishing';break;
+case 'decline':S.ted='declined';S.greg='playing';break;
+case 'notify':toast('Done. We’ll tell Ted as soon as a stream is free.');return;
+case 'upgrade':toast('Prototype: this would open the plan upgrade. This is the revenue moment.');return;
+case 'notnow':S.greg='idle';break;
+case 'reset':reset();return}
+render()}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(a)act(a.dataset.act)});
+setInterval(()=>{const dt=.25;
+if(['playing','request','finishing'].includes(S.greg)){S.gp+=S.fast?S.rate*dt:.4*dt;if(S.fast&&S.gp>=100){S.gp=100;grant();return}if(S.gp>99)S.gp=99}
+if(S.ted==='waiting'){S.left-=dt;if(S.left<=0){S.ted='ignored';S.greg='playing';render();return}}
+if(S.ted==='accepted'){S.count-=dt;if(S.count<=0){S.ted='playing';S.tp=5;render();return}}
+if(S.ted==='playing')S.tp=Math.min(100,S.tp+.4*dt);
+live()},250);
+reset();
+</script>
+</body>
+</html>
